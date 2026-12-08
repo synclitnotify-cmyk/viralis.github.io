@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проекты — имя</title>
+<meta name="description" content="Портфолио: open-source и личные проекты.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#" id="logo"><span class="dot"></span>projects<span class="muted">.dev</span></a>
+    <nav>
+      <a href="#projects">Проекты</a>
+      <a href="#about">О сайте</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span>static site · github pages</div>
+      <h1>Проекты, которые я делаю.</h1>
+      <p class="lead">Небольшая витрина: инструменты, эксперименты и open-source. Всё собирается из одного JSON-файла.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">Смотреть проекты</a>
+        <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="term-body">
+        <div><span class="c"># стек</span></div>
+        <div><span class="p">$</span> cat stack.txt</div>
+        <div><span class="k">html</span> · <span class="k">css</span> · <span class="k">js</span></div>
+        <div><span class="p">$</span> ls data/</div>
+        <div>projects.json</div>
+        <div><span class="p">$</span> git push origin main</div>
+        <div><span class="c">→ deployed</span> <span class="ok">✓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="projects">
+    <div class="section-head">
+      <h2>Проекты</h2>
+      <p class="muted">Фильтр по тегам, ссылки на репозиторий и демо.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="section-head">
+      <h2>О сайте</h2>
+    </div>
+    <p class="prose">Сайт статический: никаких баз данных и бэкенда. Список проектов лежит в <code>data/projects.json</code>, страница читает его через <code>fetch</code>. Редактировать можно вручную в редакторе или через скрытую админку — она собирает тот же JSON и либо скачивает файл, либо коммитит его в репозиторий через GitHub API.</p>
+    <div class="facts">
+      <div class="fact"><span class="mono">hosting</span><strong>GitHub Pages</strong></div>
+      <div class="fact"><span class="mono">stack</span><strong>HTML / CSS / JS</strong></div>
+      <div class="fact"><span class="mono">deps</span><strong>0</strong></div>
+      <div class="fact"><span class="mono">theme</span><strong>dark</strong></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="contact">
+    <div class="section-head">
+      <h2>Контакты</h2>
+    </div>
+    <p class="prose">Почта, Telegram, GitHub — замените на свои ссылки.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:you@example.com">Написать</a>
+      <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="muted">© <span id="year"></span> · собрано вручную</span>
+    <a class="admin-link" href="#admin" title="Админка">admin</a>
+  </div>
+</footer>
+
+<!-- Админка -->
+<div class="overlay" id="adminOverlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Управление проектами">
+    <div class="dialog-head">
+      <h2 class="ui">Управление проектами</h2>
+      <button class="icon-btn" id="closeAdmin" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div id="gate">
+      <p class="muted">Введите пароль, чтобы редактировать.</p>
+      <form id="gateForm" class="row">
+        <input type="password" id="pw" placeholder="Пароль" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Войти</button>
+      </form>
+      <p class="err" id="gateErr" hidden>Неверный пароль.</p>
+    </div>
+
+    <div id="panel" hidden>
+      <form id="projForm" class="grid-form">
+        <label>Название<input id="f-title" required maxlength="80" placeholder="Название проекта"></label>
+        <label>Год<input id="f-year" maxlength="9" placeholder="2025"></label>
+        <label class="full">Описание<textarea id="f-desc" rows="3" maxlength="400" placeholder="Коротко о проекте"></textarea></label>
+        <label class="full">Теги (через запятую)<input id="f-tags" placeholder="web, cli, design"></label>
+        <label>Репозиторий<input id="f-repo" placeholder="https://github.com/..."></label>
+        <label>Демо<input id="f-demo" placeholder="https://..."></label>
+        <div class="full actions">
+          <button class="btn btn-primary" type="submit" id="saveBtn">Добавить проект</button>
+          <button class="btn" type="button" id="cancelEdit" hidden>Отменить</button>
+        </div>
+      </form>
+
+      <ul class="admin-list" id="adminList"></ul>
+
+      <div class="actions">
+        <button class="btn" id="exportBtn">Скачать projects.json</button>
+        <button class="btn" id="copyBtn">Скопировать JSON</button>
+        <button class="btn danger" id="resetBtn">Сбросить</button>
+      </div>
+      <p class="status" id="status" hidden></p>
+
+      <details class="gh">
+        <summary>Сохранить напрямую в GitHub (токен)</summary>
+        <p class="note">Fine-grained токен с правом <code>Contents: write</code> только на этот репозиторий. Хранится в localStorage браузера, в код не попадает.</p>
+        <div class="grid-form">
+          <label>Владелец<input id="gh-owner" placeholder="username"></label>
+          <label>Репозиторий<input id="gh-repo" placeholder="portfolio"></label>
+          <label>Ветка<input id="gh-branch" placeholder="main"></label>
+          <label>Путь<input id="gh-path" placeholder="data/projects.json"></label>
+          <label class="full">Токен<input id="gh-token" type="password" placeholder="github_pat_..."></label>
+          <div class="full actions">
+            <button class="btn btn-primary" id="ghSave" type="button">Закоммитить projects.json</button>
+            <button class="btn" id="ghForget" type="button">Забыть токен</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
