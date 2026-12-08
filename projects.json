@@ -1,0 +1,22 @@
+{
+  "projects": [
+    {
+      "id": "demo-1",
+      "title": "Проект №1",
+      "year": "2025",
+      "desc": "Короткое описание: что делает, для кого и чем интересен.",
+      "tags": ["web", "js"],
+      "repo": "https://github.com/username/repo",
+      "demo": "https://username.github.io/repo/"
+    },
+    {
+      "id": "demo-2",
+      "title": "CLI-утилита",
+      "year": "2024",
+      "desc": "Небольшой инструмент командной строки без зависимостей.",
+      "tags": ["cli", "python"],
+      "repo": "https://github.com/username/tool",
+      "demo": ""
+    }
+  ]
+}
